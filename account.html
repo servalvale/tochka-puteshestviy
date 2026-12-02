@@ -58,22 +58,64 @@
 <div class="account-message" id="accountMessage" role="status"></div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
 let selectedRole='tourist';
 const roleButtons=document.querySelectorAll('[data-role]');
 const organizerFields=document.getElementById('organizerFields');
+const form=document.getElementById('registerForm');
+const message=document.getElementById('accountMessage');
+function showMessage(text,isError=false){
+ message.style.display='block';
+ message.style.background=isError?'#fff0ed':'#eaf6ff';
+ message.style.color=isError?'#9b3428':'#24577e';
+ message.textContent=text;
+}
 roleButtons.forEach(button=>button.addEventListener('click',()=>{
  selectedRole=button.dataset.role;
  roleButtons.forEach(item=>item.classList.toggle('active',item===button));
  organizerFields.hidden=selectedRole!=='organizer';
 }));
-document.getElementById('registerForm').addEventListener('submit',event=>{
+form.addEventListener('submit',async event=>{
  event.preventDefault();
- const message=document.getElementById('accountMessage');
- message.style.display='block';
- message.textContent=selectedRole==='organizer'
- ? 'Форма организатора подготовлена. Регистрация и проверка организаторов станут доступны после подключения защищённого сервера и базы данных. Пока не отправляй сюда реальные пароли или личные данные.'
- : 'Форма регистрации подготовлена. Создание аккаунта станет доступно после подключения защищённого сервера и базы данных. Пока не отправляй сюда реальные пароли или личные данные.';
+ const data=new FormData(form);
+ const name=String(data.get('name')||'').trim();
+ const email=String(data.get('email')||'').trim();
+ const password=String(data.get('password')||'');
+ const organization=String(data.get('organization')||'').trim();
+ const phone=String(data.get('phone')||'').trim();
+ if(!window.supabase||!window.TOCHKA_SUPABASE_URL||!window.TOCHKA_SUPABASE_ANON_KEY||
+    window.TOCHKA_SUPABASE_URL.includes('ВСТАВЬ')||window.TOCHKA_SUPABASE_ANON_KEY.includes('ВСТАВЬ')){
+   showMessage('Сервис аккаунтов ещё не подключён. Сначала создай проект Supabase, настрой базу по инструкции и добавь файл supabase-config.js с Project URL и publishable/anon key.',true);
+   return;
+ }
+ const client=window.supabase.createClient(window.TOCHKA_SUPABASE_URL,window.TOCHKA_SUPABASE_ANON_KEY);
+ const submit=form.querySelector('button[type="submit"]');
+ submit.disabled=true;submit.textContent='Создаём аккаунт…';
+ try{
+  const {data:result,error}=await client.auth.signUp({
+   email,password,
+   options:{emailRedirectTo:window.location.origin+'/account.html',data:{
+    full_name:name,role:selectedRole,
+    organization_name:selectedRole==='organizer'?organization:'',
+    phone:selectedRole==='organizer'?phone:''
+   }}
+  });
+  if(error) throw error;
+  if(result.session){
+   showMessage(selectedRole==='organizer'
+    ? 'Аккаунт создан. Заявка организатора отправлена на проверку. После одобрения можно будет размещать туры.'
+    : 'Аккаунт создан. Добро пожаловать в Точку путешествий!');
+  }else{
+   showMessage('Почти готово! Проверь почту и перейди по ссылке подтверждения. Для организатора после подтверждения аккаунта будет статус «На проверке».');
+  }
+  form.reset();
+ }catch(error){
+  showMessage(error.message||'Не удалось создать аккаунт. Попробуй ещё раз.',true);
+ }finally{
+  submit.disabled=false;submit.textContent='Продолжить регистрацию';
+ }
 });
 </script>
 </body></html>
