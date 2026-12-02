@@ -65,6 +65,11 @@
 <script>
 let selectedRole='tourist';
 let isLogin=false;
+const roleButtons=document.querySelectorAll('[data-role]');
+const organizerFields=document.getElementById('organizerFields');
+const form=document.getElementById('registerForm');
+const message=document.getElementById('accountMessage');
+let isLogin=false;
 const authTitle=document.getElementById('authTitle');
 const authSubtitle=document.getElementById('authSubtitle');
 const roleSwitch=document.getElementById('roleSwitch');
@@ -82,10 +87,6 @@ authModeToggle.addEventListener('click',()=>{
  organizerFields.hidden=true;
  message.style.display='none';
 });
-const roleButtons=document.querySelectorAll('[data-role]');
-const organizerFields=document.getElementById('organizerFields');
-const form=document.getElementById('registerForm');
-const message=document.getElementById('accountMessage');
 function showMessage(text,isError=false){
  message.style.display='block';
  message.style.background=isError?'#fff0ed':'#eaf6ff';
