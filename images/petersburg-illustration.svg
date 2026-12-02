@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#a8c6d0"/><stop offset="1" stop-color="#eee0c7"/></linearGradient></defs><rect width="1600" height="850" fill="url(#s)"/><circle cx="1250" cy="170" r="65" fill="#f4d9a0"/><path d="M0 520h1600v330H0Z" fill="#6f9ca7"/><path d="M0 610q300-35 600 0t600 0t400 0" fill="none" stroke="#d5e1d8" stroke-width="8"/><g fill="#e8d9bf" stroke="#a58d75" stroke-width="5"><path d="M100 500V300h100V230h35v70h80v200Z"/><path d="M340 500V270h140v-70h30v70h120v230Z"/><path d="M680 500V250h100v-80h35v80h100v250Z"/><path d="M980 500V280h110v-70h35v70h110v220Z"/><path d="M1290 500V300h100v-70h35v70h80v200Z"/></g><g fill="#66889a"><path d="M90 300h260v-18H90Z"/><path d="M330 270h300v-18H330Z"/><path d="M660 250h270v-18H660Z"/><path d="M960 280h280v-18H960Z"/><path d="M1270 300h250v-18h-250Z"/></g><g fill="#d3a66f"><path d="M200 230l20-90 20 90Z"/><path d="M490 200l20-100 20 100Z"/><path d="M760 170l20-100 20 100Z"/><path d="M1070 210l20-100 20 100Z"/><path d="M1380 230l20-90 20 90Z"/></g><path d="M0 535q220-40 420 0t420 0t420 0t340 0" fill="none" stroke="#f3e5ca" stroke-width="9"/><path d="M0 710q260-30 520 0t520 0t560 0" fill="none" stroke="#d3e2d9" stroke-width="6" opacity=".6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9bbdca"/><stop offset=".65" stop-color="#e4d8c4"/><stop offset="1" stop-color="#f0dfc3"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#7fa8b1"/><stop offset="1" stop-color="#456f7d"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f1dfbf"/><stop offset="1" stop-color="#c8ad8b"/></linearGradient></defs>
+<rect width="1600" height="850" fill="url(#sky)"/><circle cx="1260" cy="145" r="66" fill="#f5dfb1" opacity=".9"/>
+<g fill="#f8eedb" opacity=".55"><path d="M100 145q75-48 150 0q70-35 135 8q-45 20-100 12H130Z"/><path d="M830 190q75-50 145 0q75-40 140 10q-45 20-100 12H860Z"/></g>
+<path d="M0 490Q300 450 600 490T1200 480T1600 470V850H0Z" fill="#9eaf9f"/>
+<!-- distant skyline -->
+<g fill="#b5a58e" opacity=".6"><path d="M0 500V375h110v-45h35v45h110v125Zm1260 0V370h95v-50h30v50h120v130Z"/></g>
+<!-- left palace facade -->
+<g stroke="#a88d70" stroke-width="5" fill="url(#wall)">
+ <path d="M65 520V340h110v-85h45v85h120v180Z"/><path d="M330 520V300h150v-80h45v80h145v220Z"/>
+ <path d="M660 520V280h150v-95h42v95h155v240Z"/><path d="M1035 520V320h130v-75h42v75h130v200Z"/><path d="M1340 520V355h95v-60h38v60h100v165Z"/>
+</g>
+<!-- roofs and pediments -->
+<g fill="#6e8d9a" stroke="#526f7a" stroke-width="5"><path d="M65 340h275l-28-28H95Z"/><path d="M330 300h340l-30-30H360Z"/><path d="M660 280h347l-34-32H694Z"/><path d="M1035 320h302l-28-28h-246Z"/><path d="M1340 355h233l-22-25h-190Z"/></g>
+<!-- windows -->
+<g fill="#6f8b96" stroke="#f4e5ca" stroke-width="5"><path d="M105 390h30v62h-30Zm70 0h30v62h-30Zm70 0h30v62h-30Zm140-20h35v75h-35Zm80 0h35v75h-35Zm80 0h35v75h-35Zm145-15h36v80h-36Zm82 0h36v80h-36Zm82 0h36v80h-36Zm150 10h34v70h-34Zm75 0h34v70h-34Zm75 0h34v70h-34Z"/></g>
+<!-- spires -->
+<g fill="#d5ae70" stroke="#94764f" stroke-width="4"><path d="M190 255l25-125 25 125Z"/><path d="M485 220l22-120 22 120Z"/><path d="M780 185l25-140 25 140Z"/><path d="M1110 245l22-120 22 120Z"/><path d="M1430 295l18-100 18 100Z"/></g>
+<!-- iconic golden spire and dome -->
+<path d="M775 190q30-65 60 0v45h-60Z" fill="#d4b16f" stroke="#96794e" stroke-width="4"/><path d="M805 190V42" stroke="#d5b16d" stroke-width="6"/><path d="M805 45l-25 34h50Z" fill="#e0bf7a"/>
+<path d="M1090 320q0-115 70-150q70 35 70 150Z" fill="#698e9a" stroke="#526f7a" stroke-width="5"/><path d="M1090 210q70-65 140 0" fill="none" stroke="#d7b777" stroke-width="8"/>
+<!-- embankment and neva -->
+<path d="M0 535Q350 505 700 540T1400 530T1600 535V620H0Z" fill="#d8c5a5"/><path d="M0 620Q280 580 560 620T1120 615T1600 610V850H0Z" fill="url(#river)"/>
+<path d="M0 620Q280 580 560 620T1120 615T1600 610" fill="none" stroke="#f2e4ca" stroke-width="15"/>
+<!-- bridge arches -->
+<path d="M420 620Q500 515 580 620M580 620Q660 515 740 620M740 620Q820 515 900 620" fill="none" stroke="#e6d6ba" stroke-width="15"/><path d="M420 620Q500 550 580 620M580 620Q660 550 740 620M740 620Q820 550 900 620" fill="none" stroke="#758b8e" stroke-width="5"/>
+<g stroke="#e9ddc7" stroke-width="7"><path d="M460 590v35m80-70v70m80-70v70m80-70v70m80-70v70m80-35v35"/></g>
+<!-- small boats -->
+<g><path d="M1080 700h150l-22 25h-105Z" fill="#f0e2c9" stroke="#617c84" stroke-width="4"/><path d="M1140 700v-55h38v55" fill="#f4ead7"/><path d="M1178 650l38 50h-38Z" fill="#d4a76d"/><path d="M180 735h100l-18 20h-65Z" fill="#eee0c8"/></g>
+<path d="M0 790q250-30 500 0t500 0t600 0" fill="none" stroke="#d4e3df" stroke-width="5" opacity=".55"/>
+</svg>
