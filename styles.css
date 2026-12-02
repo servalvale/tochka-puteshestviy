@@ -80,3 +80,21 @@ body:has(.city-hero) .places{display:grid}
 body:has(.city-hero) .route-list{display:grid}
 body:has(.city-hero) .section-head h2{color:#092b58}
 @media(max-width:650px){body:has(.city-hero) .city-hero{min-height:420px;padding-top:100px}}
+
+
+/* Tour catalogue */
+.tours-section{scroll-margin-top:28px}
+.tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tour-card{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);min-height:190px;overflow:hidden;background:#fff;border:1px solid #e6eef7;border-radius:18px;box-shadow:0 8px 22px #143c6712}
+.tour-image{min-height:190px;background-color:#dbeafa;background-position:center;background-size:cover}
+.tour-image-1{background-image:linear-gradient(135deg,#83b8e4,#dcecff)}
+.tour-image-2{background-image:linear-gradient(135deg,#78a9cf,#d5e8f6)}
+.tour-image-3{background-image:linear-gradient(135deg,#9ac6e8,#e8f2fb)}
+.tour-image-4{background-image:linear-gradient(135deg,#6e9fc9,#d4e5f4)}
+.tour-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:18px}
+.tour-type{font-size:10px;font-weight:800;color:#3976ad;letter-spacing:.3px}
+.tour-card h3{margin:9px 0 7px;font-size:17px;line-height:1.35;color:#092b58}
+.tour-card p{margin:0;color:#60748d;font-size:12px;line-height:1.6}
+.tour-status{margin-top:auto;padding-top:14px;font-size:11px;font-weight:800;color:#74869a}
+@media(max-width:850px){.tour-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.tour-card{grid-template-columns:120px minmax(0,1fr);min-height:160px}.tour-image{min-height:160px}.tour-card-body{padding:13px}.tour-card h3{font-size:15px}.tour-card p{font-size:11px}.tour-status{font-size:10px}}
