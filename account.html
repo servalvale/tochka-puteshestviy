@@ -101,6 +101,8 @@ const supabaseClient=window.supabase.createClient(window.TOCHKA_SUPABASE_URL,win
  if(session){
   document.getElementById('signedInPanel').hidden=false;
   document.getElementById('signedInEmail').textContent=session.user.email;
+  authTitle.textContent='Личный кабинет';
+  authSubtitle.textContent='Ты вошёл в Точку путешествий. Здесь будет управление твоими поездками и заявками.';
   form.hidden=true;roleSwitch.hidden=true;authModeToggle.hidden=true;
  }
 })();
