@@ -39,7 +39,7 @@
 <div><span class="eyebrow">ТОЧКА ПУТЕШЕСТВИЙ</span><h1>Путешествуй.<br>Делись.<br>Открывай.</h1><p>Создай аккаунт, чтобы сохранять интересные предложения и планировать поездки. А если ты организатор — предлагай свои туры путешественникам.</p></div>
 <div class="account-benefits"><span>Сохраняй понравившиеся туры</span><span>Отправляй заявки на бронирование</span><span>Размещай предложения после проверки</span></div>
 </section>
-<section class="account-panel">
+<section class="account-panel" id="authPanel" hidden>
 <h2 id="authTitle">Создать аккаунт</h2><p class="account-sub" id="authSubtitle">Выбери тип аккаунта. Его можно будет изменить через поддержку.</p>
 <div class="role-switch" id="roleSwitch" role="group" aria-label="Тип аккаунта">
 <button class="role-option active" type="button" data-role="tourist"><strong>Я турист</strong><small>Ищу и бронирую туры</small></button>
@@ -99,12 +99,17 @@ const supabaseClient=window.supabase.createClient(window.TOCHKA_SUPABASE_URL,win
 (async()=>{
  const {data:{session}}=await supabaseClient.auth.getSession();
  if(session){
+  window.location.replace('dashboard.html');
+ }else{
+  document.getElementById('authPanel').hidden=false;
+ }
+ /* if(session){
   document.getElementById('signedInPanel').hidden=false;
   document.getElementById('signedInEmail').textContent=session.user.email;
   authTitle.textContent='Личный кабинет';
   authSubtitle.textContent='Ты вошёл в Точку путешествий. Здесь будет управление твоими поездками и заявками.';
   form.hidden=true;roleSwitch.hidden=true;authModeToggle.hidden=true;
- }
+ } */
 })();
 document.getElementById('signOutButton').addEventListener('click',async()=>{
  const {error}=await supabaseClient.auth.signOut();
