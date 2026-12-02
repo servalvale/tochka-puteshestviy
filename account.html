@@ -64,7 +64,6 @@
 <script src="supabase-config.js"></script>
 <script>
 let selectedRole='tourist';
-let isLogin=false;
 const roleButtons=document.querySelectorAll('[data-role]');
 const organizerFields=document.getElementById('organizerFields');
 const form=document.getElementById('registerForm');
@@ -142,7 +141,7 @@ form.addEventListener('submit',async event=>{
  }catch(error){
   showMessage(error.message||'Не удалось создать аккаунт. Попробуй ещё раз.',true);
  }finally{
-  submit.disabled=false;submit.textContent='Продолжить регистрацию';
+  submit.disabled=false;submit.textContent=isLogin?'Войти':'Продолжить регистрацию';
  }
 });
 </script>
