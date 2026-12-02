@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#9dc4d0"/><stop offset="1" stop-color="#f0d8b3"/></linearGradient></defs><rect width="1600" height="850" fill="url(#s)"/><circle cx="1280" cy="155" r="72" fill="#f5d99e"/><path d="M0 520q250-80 500 0t500 0t600 0v330H0Z" fill="#83a994"/><path d="M0 625q300-35 600 0t600 0t400 0v225H0Z" fill="#6796a1"/><g fill="#eee2c8" stroke="#a8957b" stroke-width="5"><path d="M280 515V330h100v-85h45v85h100v185Z"/><path d="M600 515V270h130v-75h40v75h120v245Z"/><path d="M1000 515V340h100v-85h40v85h100v175Z"/></g><g fill="#5d9bb0"><path d="M340 330q45-85 90 0v22h-90Z"/><path d="M640 270q60-105 120 0v24H640Z"/><path d="M1030 340q45-85 90 0v22h-90Z"/></g><g fill="#f0d18b"><path d="M350 245l53-85 53 85Z"/><path d="M650 195l70-100 70 100Z"/><path d="M1040 255l50-80 50 80Z"/></g><g fill="#d5c8aa"><path d="M200 520V390h50v-50h35v50h50v130Z"/><path d="M1230 520V380h55v-55h35v55h55v140Z"/></g><path d="M0 640q240-30 480 0t480 0t640 0" fill="none" stroke="#d8e6d9" stroke-width="7"/><path d="M0 755q300-25 600 0t600 0t400 0" fill="none" stroke="#d8e6d9" stroke-width="5" opacity=".55"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9bbfca"/><stop offset=".6" stop-color="#e6d5b7"/><stop offset="1" stop-color="#efdfc3"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#76a2a7"/><stop offset="1" stop-color="#426f78"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f1e4c9"/><stop offset="1" stop-color="#cbb28e"/></linearGradient></defs>
+<rect width="1600" height="850" fill="url(#sky)"/><circle cx="1265" cy="145" r="72" fill="#f6dca5" opacity=".9"/>
+<g fill="#f9eed8" opacity=".5"><path d="M130 170q75-48 150 0q70-40 130 10q-45 18-100 10H150Z"/><path d="M860 125q85-45 155 0q75-40 140 12q-45 18-110 10H890Z"/></g>
+<path d="M0 500Q280 430 550 490T1100 475T1600 480V850H0Z" fill="#9eaf91"/>
+<!-- city roofs in distance -->
+<g fill="#b4a58c" opacity=".65"><path d="M0 515V400h100v-55h35v55h90v115Zm1300 0V385h100v-50h35v50h130v130Z"/></g>
+<!-- kremlin walls -->
+<path d="M180 540V405l45-35 45 35v-30l40-30 40 30v30l45-35 45 35v-30l42-30 42 30v30l42-35 42 35v135Z" fill="#c6a982" stroke="#9f8767" stroke-width="6"/>
+<path d="M220 540V450h390v90Z" fill="url(#stone)" stroke="#ae9572" stroke-width="5"/>
+<!-- main mosque -->
+<g stroke="#9b896d" stroke-width="5"><path d="M530 540V345q0-110 110-110q110 0 110 110v195Z" fill="#e9ddc3"/><path d="M560 345q80-105 160 0" fill="#4d91a4" stroke="#427b8c" stroke-width="6"/><path d="M575 345v-95q65-70 130 0v95" fill="#5b9caf" stroke="#427b8c" stroke-width="5"/><path d="M635 250v-60" stroke="#d9b46d" stroke-width="5"/><path d="M635 190l-16 30h32Z" fill="#d7b26c"/></g>
+<!-- minarets -->
+<g fill="#eee2ca" stroke="#9b896d" stroke-width="5"><path d="M505 540V225h30v315Z"/><path d="M745 540V225h30v315Z"/><path d="M490 225h60l-30-70Z"/><path d="M730 225h60l-30-70Z"/></g>
+<g fill="#d8b36f"><path d="M520 155l-5-65 10-25 10 25-5 65Z"/><path d="M760 155l-5-65 10-25 10 25-5 65Z"/></g>
+<!-- leaning tower silhouette -->
+<path d="M950 540L975 235h52l28 305Z" fill="#e9ddc4" stroke="#a18b6e" stroke-width="6"/><path d="M962 250h78l-39-85Z" fill="#d4ad6c" stroke="#a18b6e" stroke-width="5"/><path d="M1000 165V110" stroke="#d5b16d" stroke-width="5"/>
+<!-- ornate palace block -->
+<path d="M1110 540V365h95v-75h42v75h105v175Z" fill="#e5d5b7" stroke="#aa9170" stroke-width="5"/><path d="M1125 365h210l-20-25h-170Z" fill="#7897a0"/><g fill="#668998"><path d="M1140 400h24v70h-24Zm58 0h24v70h-24Zm58 0h24v70h-24Z"/></g>
+<!-- foreground green -->
+<g fill="#64866e"><circle cx="90" cy="555" r="85"/><circle cx="155" cy="545" r="65"/><circle cx="1450" cy="550" r="90"/><circle cx="1530" cy="560" r="70"/></g>
+<!-- river -->
+<path d="M0 610Q300 570 600 610T1200 600T1600 610V850H0Z" fill="url(#water)"/><path d="M0 610Q300 570 600 610T1200 600T1600 610" fill="none" stroke="#f0e2c8" stroke-width="15"/>
+<path d="M0 700q220-28 440 0t440 0t440 0t280 0" fill="none" stroke="#d7e6dc" stroke-width="5" opacity=".65"/>
+<!-- promenade -->
+<path d="M0 580Q300 550 600 585T1200 575T1600 580" fill="none" stroke="#d6c3a3" stroke-width="24"/>
+<!-- boat -->
+<path d="M1160 685h175l-30 35h-115Z" fill="#efe2cc" stroke="#536f79" stroke-width="4"/><path d="M1225 685v-58h45v58" fill="#f5ead7"/><path d="M1270 630l45 55h-45Z" fill="#d6ad70"/>
+</svg>
