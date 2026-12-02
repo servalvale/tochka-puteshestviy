@@ -18,7 +18,7 @@
 .role-option{border:1px solid #dce8f5;border-radius:13px;padding:14px;background:#fff;text-align:left;color:var(--navy);cursor:pointer}
 .role-option strong{display:block;font-size:13px;margin-bottom:5px}.role-option small{font-size:11px;color:var(--muted)}
 .role-option.active{border:2px solid #1474df;background:#edf6ff;padding:13px}
-.account-form{display:grid;gap:14px}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#31506f}
+.account-form{display:grid;gap:14px}\n#organizerFields[hidden]{display:none!important}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#31506f}
 .account-form input{width:100%;border:1px solid #dce6f1;border-radius:11px;padding:13px 14px;outline:none;font-size:13px;background:#fbfdff}
 .account-form input:focus{border-color:#1680d8;box-shadow:0 0 0 3px #1680d81a}
 .account-submit{border:0;border-radius:12px;padding:15px;background:#0869d4;color:white;font-weight:800;cursor:pointer}
@@ -49,7 +49,7 @@
 <label>Электронная почта<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
 <label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов" required></label>
 <div id="organizerFields" hidden>
-<label>Название компании или имя гида<input name="organization" placeholder="Название или ФИО"></label>
+<label>Название компании (необязательно)<input name="organization" placeholder="Например, Тур-клуб «Открытие»"></label>
 <label>Телефон для связи<input name="phone" type="tel" placeholder="+7 (___) ___-__-__"></label>
 </div>
 <button class="account-submit" type="submit">Продолжить регистрацию</button>
