@@ -58,6 +58,8 @@
 </form>
 <button type="button" id="authModeToggle" style="margin-top:16px;border:0;background:transparent;color:#0869d4;font-weight:700;cursor:pointer">Уже есть аккаунт? Войти</button>
 <div class="account-message" id="accountMessage" role="status"></div>
+<div id="signedInPanel" hidden style="padding:18px;border-radius:12px;background:#eaf6ff;margin-top:16px"><strong>Ты уже вошёл в аккаунт!</strong><p id="signedInEmail" style="font-size:13px"></p><button type="button" id="signOutButton" class="account-submit">Выйти из аккаунта</button></div>
+
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -92,6 +94,22 @@ function showMessage(text,isError=false){
  message.style.color=isError?'#9b3428':'#24577e';
  message.textContent=text;
 }
+
+const supabaseClient=window.supabase.createClient(window.TOCHKA_SUPABASE_URL,window.TOCHKA_SUPABASE_ANON_KEY);
+(async()=>{
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session){
+  document.getElementById('signedInPanel').hidden=false;
+  document.getElementById('signedInEmail').textContent=session.user.email;
+  form.hidden=true;roleSwitch.hidden=true;authModeToggle.hidden=true;
+ }
+})();
+document.getElementById('signOutButton').addEventListener('click',async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){showMessage(error.message,true);return;}
+ window.location.reload();
+});
+
 roleButtons.forEach(button=>button.addEventListener('click',()=>{
  selectedRole=button.dataset.role;
  roleButtons.forEach(item=>item.classList.toggle('active',item===button));
@@ -110,7 +128,7 @@ form.addEventListener('submit',async event=>{
    showMessage('Сервис аккаунтов ещё не подключён. Сначала создай проект Supabase, настрой базу по инструкции и добавь файл supabase-config.js с Project URL и publishable/anon key.',true);
    return;
  }
- const client=window.supabase.createClient(window.TOCHKA_SUPABASE_URL,window.TOCHKA_SUPABASE_ANON_KEY);
+ const client=supabaseClient;
  const submit=form.querySelector('button[type="submit"]');
  submit.disabled=true;submit.textContent='Создаём аккаунт…';
  try{
