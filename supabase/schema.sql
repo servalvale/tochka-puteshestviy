@@ -20,17 +20,9 @@ on public.profiles for select
 to authenticated
 using (auth.uid() = id);
 
--- Пользователь может менять только безопасные поля своего профиля.
-drop policy if exists "Users update own profile" on public.profiles;
-create policy "Users update own profile"
-on public.profiles for update
-to authenticated
-using (auth.uid() = id)
-with check (
-  auth.uid() = id
-  and role = (select p.role from public.profiles p where p.id = auth.uid())
-  and organizer_status = (select p.organizer_status from public.profiles p where p.id = auth.uid())
-);
+-- Клиенту разрешено только читать собственный профиль; менять роль и статус
+-- организатора через браузер нельзя. Одобрение выполняется администратором в Supabase.
+grant select on public.profiles to authenticated;
 
 -- Создание профиля автоматически после регистрации в Supabase Auth.
 create or replace function public.handle_new_user()
