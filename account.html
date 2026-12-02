@@ -58,7 +58,7 @@
 </form>
 <button type="button" id="authModeToggle" style="margin-top:16px;border:0;background:transparent;color:#0869d4;font-weight:700;cursor:pointer">Уже есть аккаунт? Войти</button>
 <div class="account-message" id="accountMessage" role="status"></div>
-<div id="signedInPanel" hidden style="padding:18px;border-radius:12px;background:#eaf6ff;margin-top:16px"><strong>Ты уже вошёл в аккаунт!</strong><p id="signedInEmail" style="font-size:13px"></p><button type="button" id="signOutButton" class="account-submit">Выйти из аккаунта</button></div>
+<div id="signedInPanel" hidden style="padding:18px;border-radius:12px;background:#eaf6ff;margin-top:16px"><strong>Ты уже вошёл в аккаунт!</strong><p id="signedInEmail" style="font-size:13px"></p><a href="dashboard.html" class="account-submit" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">Открыть личный кабинет</a><button type="button" id="signOutButton" class="account-submit">Выйти из аккаунта</button></div>
 
 </section>
 </main>
@@ -138,7 +138,7 @@ form.addEventListener('submit',async event=>{
    const {error}=await client.auth.signInWithPassword({email,password});
    if(error) throw error;
    showMessage('Вход выполнен! Перенаправляем на главную страницу…');
-   window.location.href='index.html';
+   window.location.href='dashboard.html';
    return;
   }
   const {data:result,error}=await client.auth.signUp({
