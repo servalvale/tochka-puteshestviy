@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Регистрация в Точке путешествий">
+<title>Регистрация — Точка путешествий</title>
+<link rel="stylesheet" href="styles.css?v=13">
+<style>
+.account-wrap{width:min(980px,calc(100% - 32px));margin:112px auto 70px;display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+.account-intro{padding:34px;border-radius:22px;background:linear-gradient(145deg,#075bb9,#1685d5);color:white;display:flex;flex-direction:column;justify-content:space-between;min-height:570px}
+.account-intro h1{font-size:38px;line-height:1.12;letter-spacing:-1.5px;margin:12px 0}
+.account-intro p{font-size:14px;line-height:1.8;color:#e5f3ff}
+.account-benefits{display:grid;gap:13px;margin-top:24px;font-size:13px}
+.account-benefits span:before{content:"✓";font-weight:900;margin-right:10px}
+.account-panel{padding:32px;background:white;border:1px solid #e7eef7;border-radius:22px;box-shadow:var(--shadow)}
+.account-panel h2{margin:0 0 7px;font-size:25px}.account-sub{margin:0 0 24px;color:var(--muted);font-size:13px;line-height:1.6}
+.role-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.role-option{border:1px solid #dce8f5;border-radius:13px;padding:14px;background:#fff;text-align:left;color:var(--navy);cursor:pointer}
+.role-option strong{display:block;font-size:13px;margin-bottom:5px}.role-option small{font-size:11px;color:var(--muted)}
+.role-option.active{border:2px solid #1474df;background:#edf6ff;padding:13px}
+.account-form{display:grid;gap:14px}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#31506f}
+.account-form input{width:100%;border:1px solid #dce6f1;border-radius:11px;padding:13px 14px;outline:none;font-size:13px;background:#fbfdff}
+.account-form input:focus{border-color:#1680d8;box-shadow:0 0 0 3px #1680d81a}
+.account-submit{border:0;border-radius:12px;padding:15px;background:#0869d4;color:white;font-weight:800;cursor:pointer}
+.account-terms{font-size:10px;line-height:1.6;color:#78899d}
+.account-message{display:none;margin-top:15px;padding:13px;border-radius:11px;background:#fff5df;color:#75521a;font-size:12px;line-height:1.6}
+@media(max-width:720px){.account-wrap{grid-template-columns:1fr;margin-top:90px}.account-intro{min-height:0;padding:25px}.account-panel{padding:23px}.account-intro h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header class="header" style="position:absolute;background:#0869d4">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>Точка<br>путешествий</span></a>
+<nav class="nav"><a href="index.html">Главная</a><a href="index.html#cities">Города</a></nav>
+<div class="header-icons"><a href="index.html" aria-label="На главную">⌂</a></div>
+</header>
+<main class="account-wrap">
+<section class="account-intro">
+<div><span class="eyebrow">ТОЧКА ПУТЕШЕСТВИЙ</span><h1>Путешествуй.<br>Делись.<br>Открывай.</h1><p>Создай аккаунт, чтобы сохранять интересные предложения и планировать поездки. А если ты организатор — предлагай свои туры путешественникам.</p></div>
+<div class="account-benefits"><span>Сохраняй понравившиеся туры</span><span>Отправляй заявки на бронирование</span><span>Размещай предложения после проверки</span></div>
+</section>
+<section class="account-panel">
+<h2>Создать аккаунт</h2><p class="account-sub">Выбери тип аккаунта. Его можно будет изменить через поддержку.</p>
+<div class="role-switch" role="group" aria-label="Тип аккаунта">
+<button class="role-option active" type="button" data-role="tourist"><strong>Я турист</strong><small>Ищу и бронирую туры</small></button>
+<button class="role-option" type="button" data-role="organizer"><strong>Я организатор</strong><small>Добавляю свои туры</small></button>
+</div>
+<form class="account-form" id="registerForm">
+<label>Имя и фамилия<input name="name" autocomplete="name" placeholder="Например, Анна Иванова" required></label>
+<label>Электронная почта<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов" required></label>
+<div id="organizerFields" hidden>
+<label>Название компании или имя гида<input name="organization" placeholder="Название или ФИО"></label>
+<label>Телефон для связи<input name="phone" type="tel" placeholder="+7 (___) ___-__-__"></label>
+</div>
+<button class="account-submit" type="submit">Продолжить регистрацию</button>
+<p class="account-terms">Нажимая кнопку, ты подтверждаешь согласие с правилами сайта и обработкой данных. Перед запуском настоящей регистрации здесь появятся ссылки на документы.</p>
+</form>
+<div class="account-message" id="accountMessage" role="status"></div>
+</section>
+</main>
+<script>
+let selectedRole='tourist';
+const roleButtons=document.querySelectorAll('[data-role]');
+const organizerFields=document.getElementById('organizerFields');
+roleButtons.forEach(button=>button.addEventListener('click',()=>{
+ selectedRole=button.dataset.role;
+ roleButtons.forEach(item=>item.classList.toggle('active',item===button));
+ organizerFields.hidden=selectedRole!=='organizer';
+}));
+document.getElementById('registerForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const message=document.getElementById('accountMessage');
+ message.style.display='block';
+ message.textContent=selectedRole==='organizer'
+ ? 'Форма организатора подготовлена. Регистрация и проверка организаторов станут доступны после подключения защищённого сервера и базы данных. Пока не отправляй сюда реальные пароли или личные данные.'
+ : 'Форма регистрации подготовлена. Создание аккаунта станет доступно после подключения защищённого сервера и базы данных. Пока не отправляй сюда реальные пароли или личные данные.';
+});
+</script>
+</body></html>
