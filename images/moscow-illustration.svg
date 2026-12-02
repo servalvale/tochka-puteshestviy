@@ -1,43 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850">
-<defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#92b9c5"/><stop offset=".58" stop-color="#d8cbb2"/><stop offset="1" stop-color="#f0d9b8"/></linearGradient>
- <linearGradient id="water" x2="0" y2="1"><stop stop-color="#6e9ba5"/><stop offset="1" stop-color="#315f70"/></linearGradient>
- <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f4e4c8"/><stop offset="1" stop-color="#c9ae8d"/></linearGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
- <pattern id="ripples" width="160" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 Q40 4 80 16T160 16" fill="none" stroke="#d7e5df" stroke-width="2" opacity=".55"/></pattern>
-</defs>
-<rect width="1600" height="850" fill="url(#sky)"/>
-<circle cx="1285" cy="145" r="76" fill="#f6dfaa" opacity=".86"/><circle cx="1285" cy="145" r="110" fill="#f6dfaa" opacity=".22" filter="url(#soft)"/>
-<g fill="#f7ead2" opacity=".5"><path d="M100 150q90-60 180 0q80-45 155 8q-40 25-105 18H130Z"/><path d="M870 105q75-45 145 0q90-50 160 8q-55 25-125 15H900Z"/></g>
-<path d="M0 455 Q180 385 355 445T720 430T1080 440T1600 410V850H0Z" fill="#9caf9e"/>
-<path d="M0 510 Q230 455 430 500T850 480T1250 500T1600 470V850H0Z" fill="#718f80"/>
-<!-- distant city -->
-<g opacity=".45" fill="#9b9b88"><path d="M0 470V365h80v-50h35v50h90v105Zm250 0V340h65v-45h30v45h95v130Zm1030 0V350h90v-65h30v65h110v120Zm210 0V380h65v-40h30v40h55v90Z"/></g>
-<!-- Kremlin wall -->
-<path d="M110 515V390l45-30 45 30v-25l40-28 40 28v25l44-30 45 30v-25l40-28 40 28v25l45-30 45 30v125Z" fill="#b85e4e" stroke="#91483e" stroke-width="7"/>
-<path d="M130 515V420h410v95Z" fill="#e7d2b1" stroke="#b48e70" stroke-width="6"/>
-<g fill="#a34f45" stroke="#88443c" stroke-width="5">
- <path d="M210 420V270l53-48 53 48v150Z"/><path d="M370 420V235l62-55 62 55v185Z"/>
- <path d="M555 515V350l58-52 58 52v165Z"/><path d="M735 515V325l58-52 58 52v190Z"/>
- <path d="M935 515V300l65-58 65 58v215Z"/><path d="M1145 515V340l58-52 58 52v175Z"/>
-</g>
-<g fill="#d9b56f" stroke="#9e7747" stroke-width="4">
- <path d="M210 270l53-90 53 90Z"/><path d="M370 235l62-105 62 105Z"/><path d="M555 350l58-90 58 90Z"/><path d="M735 325l58-95 58 95Z"/><path d="M935 300l65-105 65 105Z"/><path d="M1145 340l58-92 58 92Z"/>
-</g>
-<g fill="#f2d89e"><path d="M250 183l13-55 13 55Z"/><path d="M416 132l16-68 16 68Z"/><path d="M600 262l13-55 13 55Z"/><path d="M780 232l13-58 13 58Z"/><path d="M985 196l15-65 15 65Z"/><path d="M1190 248l13-55 13 55Z"/></g>
-<!-- landmark domes -->
-<g stroke="#8c594a" stroke-width="5"><path d="M1350 510V335q0-110 75-130q75 20 75 130v175Z" fill="#e4d3b3"/><path d="M1365 335q60-90 120 0" fill="#b75c4d"/><path d="M1430 205v-38" stroke="#d8b36d"/><path d="M1490 510V375q0-90 55-105q55 15 55 105v135Z" fill="#e7d6b8"/><path d="M1500 375q45-75 90 0" fill="#b85b4c"/></g>
-<!-- foreground trees -->
-<g fill="#547d6b"><circle cx="70" cy="530" r="75"/><circle cx="135" cy="515" r="65"/><circle cx="1510" cy="520" r="85"/><circle cx="1420" cy="535" r="65"/></g>
-<!-- river and embankment -->
-<path d="M0 575 Q260 535 500 575T1000 570T1600 560V850H0Z" fill="#d9c6a8"/>
-<path d="M0 625 Q250 585 500 625T1000 620T1600 610V850H0Z" fill="url(#water)"/>
-<path d="M0 625 Q250 585 500 625T1000 620T1600 610" fill="none" stroke="#f4e6cc" stroke-width="15"/>
-<path d="M0 700 Q250 665 500 700T1000 690T1600 680V850H0Z" fill="url(#ripples)" opacity=".7"/>
-<!-- bridge -->
-<path d="M610 635Q800 515 1000 630" fill="none" stroke="#e9ddc7" stroke-width="18"/><path d="M630 640Q800 550 980 640" fill="none" stroke="#8e806e" stroke-width="7"/>
-<g stroke="#e9ddc7" stroke-width="7"><path d="M660 600v34m70-67v64m70-73v72m70-66v64m70-45v45"/></g>
-<!-- boat -->
-<path d="M1120 690h170l-28 32h-112Z" fill="#eee2cd" stroke="#6b7880" stroke-width="4"/><path d="M1195 690v-55h48v55" fill="#f5ead7"/><path d="M1245 642l45 48h-45Z" fill="#d4a36f"/>
-<path d="M0 785q230-28 460 0t460 0t680 0" fill="none" stroke="#c5d9d4" stroke-width="4" opacity=".5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4f9bd0"/><stop offset=".58" stop-color="#b9d8e6"/><stop offset="1" stop-color="#f6d8b2"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#5a9ebd"/><stop offset="1" stop-color="#174f78"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f6e5c7"/><stop offset="1" stop-color="#c89d72"/></linearGradient><linearGradient id="brick" x2="0" y2="1"><stop stop-color="#d96e4e"/><stop offset="1" stop-color="#873c36"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="20"/></filter><pattern id="water" width="180" height="46" patternUnits="userSpaceOnUse"><path d="M0 22q45-13 90 0t90 0" fill="none" stroke="#d7eff0" stroke-width="3" opacity=".48"/></pattern></defs>
+<rect width="1600" height="850" fill="url(#sky)"/><circle cx="1280" cy="145" r="80" fill="#ffe5ae"/><circle cx="1280" cy="145" r="125" fill="#ffe5ae" opacity=".3" filter="url(#blur)"/>
+<g fill="#fff5e8" opacity=".78"><path d="M80 170q55-55 115-8 54-45 100 8-47 35-110 25H100Z"/><path d="M430 115q65-55 125-5 60-50 112 8-55 35-120 22H450Z"/><path d="M1030 230q60-55 120-7 54-45 105 8-48 35-115 25h-90Z"/></g>
+<path d="M0 480q220-95 420-20t420-10 400 8 360-10v392H0Z" fill="#8cae9c"/><path d="M0 535q260-80 480-10t420-5 400-10 300 0v340H0Z" fill="#638e7b"/>
+<!-- distant city --> <g fill="#d9c6a9" opacity=".72"><path d="M0 500V375h85v-58h40v58h95v125Zm250 0V345h90v-55h38v55h90v155Zm1000 0V360h90v-70h38v70h110v140Zm230 0V400h55v-45h34v45h31v100Z"/></g>
+<!-- Kremlin wall and battlements --><path d="M100 530V400l35-22 35 22v-18l35-24 35 24v18l36-22 36 22v-18l35-24 35 24v18l36-22 36 22v-18l35-24 35 24v18l36-22 36 22v130Z" fill="url(#brick)" stroke="#783e37" stroke-width="7"/><path d="M120 530V445h650v85Z" fill="url(#stone)" stroke="#b48b69" stroke-width="6"/>
+<g fill="#e9d8b9" stroke="#9e795c" stroke-width="4"><path d="M145 465h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Zm78 0h28v48h-28Z"/></g>
+<!-- towers --> <g stroke="#713b37" stroke-width="7" fill="url(#brick)"><path d="M190 445V245l68-65 68 65v200Z"/><path d="M400 445V205l75-70 75 70v240Z"/><path d="M640 445V270l62-58 62 58v175Z"/><path d="M900 445V225l72-68 72 68v220Z"/><path d="M1150 445V275l65-60 65 60v170Z"/></g>
+<g fill="#4e8e83" stroke="#9b754f" stroke-width="5"><path d="M190 245l68-110 68 110Z"/><path d="M400 205l75-125 75 125Z"/><path d="M640 270l62-100 62 100Z"/><path d="M900 225l72-120 72 120Z"/><path d="M1150 275l65-105 65 105Z"/></g>
+<g fill="#e8c77d"><path d="M248 135l10-65 10 65Z"/><path d="M465 80l10-68 10 68Z"/><path d="M692 170l10-60 10 60Z"/><path d="M962 105l10-65 10 65Z"/><path d="M1205 170l10-60 10 60Z"/></g>
+<!-- Saint Basil domes on right --> <g stroke="#8c5947" stroke-width="5"><path d="M1320 520V345q0-110 70-140 70 30 70 140v175Z" fill="#f3dfbd"/><path d="M1330 350q60-100 120 0" fill="#d65d4b"/><path d="M1450 520V390q0-90 60-115 60 25 60 115v130Z" fill="#f4e3c5"/><path d="M1460 390q50-80 100 0" fill="#4d8c9a"/></g>
+<!-- trees --> <g fill="#477c63"><circle cx="70" cy="530" r="88"/><circle cx="140" cy="515" r="70"/><circle cx="1510" cy="530" r="92"/><circle cx="1420" cy="545" r="68"/></g><g fill="#7fa77a"><circle cx="55" cy="490" r="34"/><circle cx="145" cy="485" r="30"/><circle cx="1490" cy="490" r="40"/></g>
+<!-- embankment and river --> <path d="M0 575q260-35 500 0t500-5 600-5v70H0Z" fill="#e9d7b8"/><path d="M0 635q250-38 500 0t500-5 600-8v228H0Z" fill="url(#river)"/><path d="M0 635q250-38 500 0t500-5 600-8" fill="none" stroke="#fff0d6" stroke-width="16"/><rect y="650" width="1600" height="200" fill="url(#water)"/>
+<!-- bridge --> <path d="M420 644q190-150 390 0" fill="none" stroke="#eee0c7" stroke-width="18"/><path d="M435 645q175-110 360 0" fill="none" stroke="#7b8580" stroke-width="6"/><g stroke="#eee0c7" stroke-width="8"><path d="M470 610v38m75-65v65m75-83v83m75-80v80m75-60v60m75-40v40"/></g>
+<!-- boat --> <path d="M1040 700h250l-35 45h-180Z" fill="#f5eee1" stroke="#526f80" stroke-width="5"/><path d="M1110 700v-65h90v65" fill="#fff7e8" stroke="#526f80" stroke-width="4"/><path d="M1200 638l70 62h-70Z" fill="#d5a96f"/><g fill="#668ba0"><rect x="1120" y="650" width="17" height="20"/><rect x="1150" y="650" width="17" height="20"/><rect x="1180" y="650" width="12" height="20"/></g>
+<path d="M0 780q180-30 360 0t360 0 360 0 520 0" fill="none" stroke="#d8eff0" stroke-width="5" opacity=".55"/></svg>
