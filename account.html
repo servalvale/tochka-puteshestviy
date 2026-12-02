@@ -18,7 +18,8 @@
 .role-option{border:1px solid #dce8f5;border-radius:13px;padding:14px;background:#fff;text-align:left;color:var(--navy);cursor:pointer}
 .role-option strong{display:block;font-size:13px;margin-bottom:5px}.role-option small{font-size:11px;color:var(--muted)}
 .role-option.active{border:2px solid #1474df;background:#edf6ff;padding:13px}
-.account-form{display:grid;gap:14px}\n#organizerFields[hidden]{display:none!important}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#31506f}
+.account-form{display:grid;gap:14px}
+#organizerFields[hidden]{display:none!important}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#31506f}
 .account-form input{width:100%;border:1px solid #dce6f1;border-radius:11px;padding:13px 14px;outline:none;font-size:13px;background:#fbfdff}
 .account-form input:focus{border-color:#1680d8;box-shadow:0 0 0 3px #1680d81a}
 .account-submit{border:0;border-radius:12px;padding:15px;background:#0869d4;color:white;font-weight:800;cursor:pointer}
@@ -39,8 +40,8 @@
 <div class="account-benefits"><span>Сохраняй понравившиеся туры</span><span>Отправляй заявки на бронирование</span><span>Размещай предложения после проверки</span></div>
 </section>
 <section class="account-panel">
-<h2>Создать аккаунт</h2><p class="account-sub">Выбери тип аккаунта. Его можно будет изменить через поддержку.</p>
-<div class="role-switch" role="group" aria-label="Тип аккаунта">
+<h2 id="authTitle">Создать аккаунт</h2><p class="account-sub" id="authSubtitle">Выбери тип аккаунта. Его можно будет изменить через поддержку.</p>
+<div class="role-switch" id="roleSwitch" role="group" aria-label="Тип аккаунта">
 <button class="role-option active" type="button" data-role="tourist"><strong>Я турист</strong><small>Ищу и бронирую туры</small></button>
 <button class="role-option" type="button" data-role="organizer"><strong>Я организатор</strong><small>Добавляю свои туры</small></button>
 </div>
@@ -55,6 +56,7 @@
 <button class="account-submit" type="submit">Продолжить регистрацию</button>
 <p class="account-terms">Нажимая кнопку, ты подтверждаешь согласие с правилами сайта и обработкой данных. Перед запуском настоящей регистрации здесь появятся ссылки на документы.</p>
 </form>
+<button type="button" id="authModeToggle" style="margin-top:16px;border:0;background:transparent;color:#0869d4;font-weight:700;cursor:pointer">Уже есть аккаунт? Войти</button>
 <div class="account-message" id="accountMessage" role="status"></div>
 </section>
 </main>
@@ -62,6 +64,24 @@
 <script src="supabase-config.js"></script>
 <script>
 let selectedRole='tourist';
+let isLogin=false;
+const authTitle=document.getElementById('authTitle');
+const authSubtitle=document.getElementById('authSubtitle');
+const roleSwitch=document.getElementById('roleSwitch');
+const nameInput=form.elements.name;
+const authModeToggle=document.getElementById('authModeToggle');
+authModeToggle.addEventListener('click',()=>{
+ isLogin=!isLogin;
+ authTitle.textContent=isLogin?'Войти в аккаунт':'Создать аккаунт';
+ authSubtitle.textContent=isLogin?'Введи почту и пароль, указанные при регистрации.':'Выбери тип аккаунта. Его можно будет изменить через поддержку.';
+ authModeToggle.textContent=isLogin?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти';
+ form.querySelector('.account-submit').textContent=isLogin?'Войти':'Продолжить регистрацию';
+ nameInput.closest('label').hidden=isLogin;
+ nameInput.required=!isLogin;
+ roleSwitch.hidden=isLogin;
+ organizerFields.hidden=true;
+ message.style.display='none';
+});
 const roleButtons=document.querySelectorAll('[data-role]');
 const organizerFields=document.getElementById('organizerFields');
 const form=document.getElementById('registerForm');
@@ -94,9 +114,16 @@ form.addEventListener('submit',async event=>{
  const submit=form.querySelector('button[type="submit"]');
  submit.disabled=true;submit.textContent='Создаём аккаунт…';
  try{
+  if(isLogin){
+   const {error}=await client.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   showMessage('Вход выполнен! Перенаправляем на главную страницу…');
+   window.location.href='index.html';
+   return;
+  }
   const {data:result,error}=await client.auth.signUp({
    email,password,
-   options:{emailRedirectTo:window.location.origin+'/account.html',data:{
+   options:{emailRedirectTo:window.location.origin+window.location.pathname,data:{
     full_name:name,role:selectedRole,
     organization_name:selectedRole==='organizer'?organization:'',
     phone:selectedRole==='organizer'?phone:''
