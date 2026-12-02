@@ -1,4 +1,41 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Точка путешествий — открой Россию</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#17324b;background:#f4f8fb}header{padding:22px max(5%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;color:white;background:#167bb7}header strong{font-size:22px}nav a{color:white;text-decoration:none;margin-left:22px}.hero{padding:75px 6% 85px;background:linear-gradient(180deg,#58b9ed,#b8e7f7 65%,#d9f0e9);text-align:center;color:#fff}.hero h1{font-size:clamp(38px,7vw,68px);margin:10px}.hero p{font-size:20px}.search{margin:28px auto 0;max-width:560px;background:white;padding:10px;border-radius:40px;display:flex}.search input{border:0;outline:0;flex:1;padding:12px 18px;font-size:16px;min-width:0}.search button,.btn{border:0;background:#087fc0;color:white;padding:14px 22px;border-radius:28px;cursor:pointer;text-decoration:none;display:inline-block}.wrap{max-width:1150px;margin:40px auto;padding:0 20px}.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.city{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #16415b12}.scene{height:150px;display:grid;place-items:center;font-size:58px;background:linear-gradient(140deg,#9bd9f3,#d8eee9)}.city:nth-child(2) .scene{background:linear-gradient(140deg,#b6d6ee,#e7e1d4)}.city:nth-child(3) .scene{background:linear-gradient(140deg,#b7e0d0,#e8e5c7)}.city h2,.city p{margin:15px 18px}.city p{color:#60798c}.city .btn{margin:0 18px 20px}.note{color:#718696;font-size:13px;margin-top:30px}
-</style></head><body><header><strong>✦ Точка путешествий</strong><nav><a href="#cities">Города</a><a href="#about">О проекте</a></nav></header><section class="hero"><h1>Открой Россию</h1><p>Выбирай город, находи интересные места и планируй поездку</p><div class="search"><input id="q" placeholder="Куда отправимся? Например, Москва"><button onclick="go()">Найти</button></div></section><main class="wrap" id="cities"><h2>Куда отправимся?</h2><div class="cities"><article class="city"><div class="scene">🏰</div><h2>Москва</h2><p>Кремль, музеи и прогулки</p><a class="btn" href="moscow.html">Открыть город</a></article><article class="city"><div class="scene">🌉</div><h2>Санкт-Петербург</h2><p>Дворцы, каналы и история</p><button class="btn" onclick="alert('Страница города скоро появится')">Скоро</button></article><article class="city"><div class="scene">🕌</div><h2>Казань</h2><p>Кремль, культура и набережная</p><button class="btn" onclick="alert('Страница города скоро появится')">Скоро</button></article></div><p class="note" id="about">«Точка путешествий» — проект о путешествиях по России. Сейчас сайт находится в разработке.</p></main><script>function go(){let q=document.getElementById('q').value.toLowerCase();if(q.includes('моск'))location.href='moscow.html';else alert('Пока доступна страница Москвы. Другие города скоро появятся.')}document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()})</script></body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Точка путешествий — интересные места, экскурсии и маршруты по России.">
+<title>Точка путешествий — открой Россию</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:#17364a;background:#fbfaf6}
+header{height:68px;padding:0 max(5%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;color:#fff;background:#176f91}
+header strong{font-size:22px}nav a{color:white;text-decoration:none;margin-left:24px}
+.hero{min-height:510px;position:relative;overflow:hidden;text-align:center;color:#17445b;padding:78px 20px 190px;background:linear-gradient(180deg,#8ed2ed 0%,#c9eaf0 53%,#e6f0df 70%,#7dc5c7 70%,#55aeb9 87%,#e7d0a6 87%,#f0dfbd 100%)}
+.hero:before{content:"";position:absolute;width:118px;height:118px;border-radius:50%;background:#ffe5a0;top:52px;right:17%;box-shadow:0 0 55px #fff0bd}
+.cloud{position:absolute;height:34px;width:120px;border-radius:40px;background:#ffffffa8;top:105px;left:15%;filter:blur(.3px)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:55px;height:55px;left:18px;top:-23px}.cloud:after{width:45px;height:45px;right:18px;top:-15px}
+.cloud.two{top:175px;left:auto;right:12%;transform:scale(.7)}
+.hero:after{content:"";position:absolute;left:-5%;right:-5%;height:100px;bottom:80px;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 28px,#ffffff70 30px 34px,transparent 36px 62px);opacity:.8}
+.hero h1,.hero p,.search{position:relative;z-index:2}.hero h1{font-size:clamp(40px,7vw,70px);margin:8px 0 14px;letter-spacing:-1.5px}.hero p{font-size:19px;margin:0 auto;max-width:650px}
+.search{margin:30px auto 0;max-width:560px;background:white;padding:8px;border-radius:40px;display:flex;box-shadow:0 8px 28px #285b6920}
+.search input{border:0;outline:0;flex:1;padding:12px 18px;font-size:16px;min-width:0;border-radius:30px}.search button,.btn{border:0;background:#df805d;color:white;padding:13px 22px;border-radius:28px;cursor:pointer;text-decoration:none;display:inline-block;font-size:15px}.search button:hover,.btn:hover{background:#c96d4d}
+.wrap{max-width:1150px;margin:0 auto;padding:42px 20px 55px}.wrap>h2{font-size:28px;margin:0 0 22px}.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.city{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #16415b12;transition:transform .2s,box-shadow .2s}.city:hover{transform:translateY(-4px);box-shadow:0 13px 32px #16415b1b}
+.scene{height:170px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#a6dff0 0 58%,#83c4c8 58% 76%,#d8c49e 76%)}
+.scene:before{content:"";position:absolute;width:55px;height:55px;right:24px;top:22px;border-radius:50%;background:#ffe4a0}
+.scene span{position:relative;z-index:1;font-size:64px;filter:drop-shadow(0 5px 3px #34566a20)}
+.city:nth-child(2) .scene{background:linear-gradient(#b8ddeb 0 55%,#a6c4c8 55% 78%,#d4d6c9 78%)}.city:nth-child(2) .scene:before{background:#fff0c1}
+.city:nth-child(3) .scene{background:linear-gradient(#b7e0e9 0 56%,#9fc9b6 56% 78%,#c9d4ad 78%)}
+.city h2,.city p{margin:15px 18px}.city h2{font-size:22px}.city p{color:#60798c;margin-top:-7px;min-height:22px}.city .btn{margin:0 18px 20px}
+.note{color:#718696;font-size:13px;margin-top:30px;padding-top:18px;border-top:1px solid #e8e4da}
+@media(max-width:600px){header{height:60px;padding:0 18px}header strong{font-size:18px}nav a{margin-left:10px;font-size:14px}.hero{min-height:470px;padding-top:68px}.hero:before{right:8%;width:82px;height:82px}.cloud{left:4%}.cloud.two{right:2%}.wrap{padding-top:32px}.scene{height:145px}}
+</style>
+</head>
+<body>
+<header><strong>✦ Точка путешествий</strong><nav><a href="#cities">Города</a><a href="#about">О проекте</a></nav></header>
+<section class="hero"><div class="cloud"></div><div class="cloud two"></div><h1>Открой Россию</h1><p>Выбирай город, находи интересные места и планируй поездку</p><div class="search"><input id="q" placeholder="Куда отправимся? Например, Москва"><button onclick="go()">Найти</button></div></section>
+<main class="wrap" id="cities"><h2>Куда отправимся?</h2><div class="cities">
+<article class="city"><div class="scene"><span>🏰</span></div><h2>Москва</h2><p>Кремль, музеи и прогулки</p><a class="btn" href="moscow.html">Открыть город</a></article>
+<article class="city"><div class="scene"><span>🌉</span></div><h2>Санкт-Петербург</h2><p>Дворцы, каналы и история</p><button class="btn" onclick="alert('Страница города скоро появится')">Скоро</button></article>
+<article class="city"><div class="scene"><span>🕌</span></div><h2>Казань</h2><p>Кремль, культура и набережная</p><button class="btn" onclick="alert('Страница города скоро появится')">Скоро</button></article>
+</div><p class="note" id="about">«Точка путешествий» — проект о путешествиях по России. Сейчас сайт находится в разработке.</p></main>
+<script>function go(){let q=document.getElementById('q').value.toLowerCase();if(q.includes('моск'))location.href='moscow.html';else alert('Пока доступна страница Москвы. Другие города скоро появятся.')}document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()})</script>
+</body></html>
