@@ -66,3 +66,45 @@ body{background:#f3f7fc;color:#102b56}
 .city-card:nth-child(1) .city-art{background-image:url('https://images.pexels.com/photos/12900778/pexels-photo-12900778.jpeg?auto=compress&cs=tinysrgb&w=2000')}
 .city-card:nth-child(2) .city-art{background-image:url('https://www.festtravel.com/Webfiles/BlogYazilar/217/shutterstock_640503553.jpg')}
 .city-card:nth-child(3) .city-art{background-image:url('https://media.arabicradio.net/original/2021/09/06/637665487690426946.jpg')}
+
+
+/* v6 — close layout match to supplied reference screenshot */
+:root{--ink:#092c5d;--muted:#60748d;--blue:#126cce;--blue2:#0758b8;--paper:#f8faff;--line:#e4edf8;--shadow:0 12px 34px #174b801a}
+body{background:#f8faff;color:#092c5d}
+.header{height:74px;position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 max(30px,calc((100% - 1100px)/2));gap:26px;background:transparent;border-bottom:1px solid #ffffff3a}
+.brand{font-size:17px;line-height:1.02;gap:10px;white-space:nowrap}.brand-mark{width:39px;height:39px;border:1.5px solid #ffffffb8;border-radius:50%;display:grid;place-items:center;background:#1385dc;font-size:21px}
+.nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700;white-space:nowrap}.nav a{color:white;text-shadow:0 1px 5px #06376c50}.nav .country-pill{display:inline-flex;background:#ffffffdf;color:#0b2d5a;text-shadow:none;padding:10px 19px;border-radius:30px}
+.header-icons{display:flex;gap:18px;color:white}.header-icons a{font-size:30px;line-height:1}
+.hero{height:520px;display:block;position:relative;background:#1376c4 url('https://www.lernidee.de/images/travel-image/kreml_in_moskau_-_copyright_anshar73_-_fotolia.com.jpg') center 43%/cover no-repeat;color:#fff;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0065c2d9 0%,#0878d78c 38%,#0878d70a 82%),linear-gradient(0deg,#07599a16,transparent 30%)}
+.hero-inner{width:min(1100px,calc(100% - 48px));margin:0 auto;padding-top:112px}
+.hero .eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:800;color:#fff;margin-bottom:20px}
+.hero h1{font-size:clamp(54px,5.1vw,72px);line-height:.98;letter-spacing:-3.2px;font-weight:800;max-width:670px;margin:0 0 17px}
+.hero p{font-size:17px;line-height:1.55;max-width:560px;color:#fff;margin:0}
+.search-box{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:7px;max-width:500px;margin-top:30px;box-shadow:0 12px 30px #003d7928}
+.search-box input{font-size:13px;padding:13px 15px;color:#18385f}.search-box button{background:#075bb9;border-radius:15px;padding:14px 19px;font-size:12px;white-space:nowrap}
+.content{width:min(1080px,calc(100% - 48px));margin:-38px auto 0;position:relative;z-index:2;padding-bottom:70px}
+.intro-panel{background:#fff;border:1px solid #edf3fa;border-radius:22px;padding:22px 26px;box-shadow:0 9px 28px #164c8019;min-height:105px}
+.intro-panel h2{font-size:21px;letter-spacing:-.7px;margin:5px 0 4px;color:#092c5d}
+.intro-panel p{font-size:12px;color:#687b92;margin:0}
+.tiny-label{font-size:9px;letter-spacing:1.8px;color:#4779a8}
+.all-link{font-size:9px;letter-spacing:1.6px;font-weight:800;color:#4779a8}
+.city-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:17px}
+.city-card{background:#fff;border:1px solid #edf2f8;border-radius:19px;overflow:hidden;box-shadow:0 8px 22px #143c6712;transition:transform .2s,box-shadow .2s}
+.city-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px #143c6720}
+.city-art{height:170px;background-position:center;background-size:cover}
+.city-card:nth-child(1) .city-art{background-image:url('https://www.lernidee.de/images/travel-image/kreml_in_moskau_-_copyright_anshar73_-_fotolia.com.jpg')}
+.city-card:nth-child(2) .city-art{background-image:url('https://bridgesall.ru/bg/13112025-1.webp')}
+.city-card:nth-child(3) .city-art{background-image:url('https://ss.sport-express.ru/userfiles/materials/218/2189973/720x405.jpg')}
+.city-info{padding:13px 17px 16px}
+.city-info h3{font-size:16px;letter-spacing:-.3px;margin:0 0 6px;color:#092c5d}
+.city-info p{font-size:11px;line-height:1.5;min-height:32px;margin:0;color:#5f7086}
+.card-link{font-size:11px;font-weight:800;color:#075bb9;margin-top:9px;display:inline-flex}
+.section{margin-top:54px}.section-head h2{font-size:27px;color:#092c5d}.section-head p{font-size:12px;color:#60748d}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.promo-card{border-radius:16px;box-shadow:0 8px 25px #143c6712}
+.promo-card img{height:170px;object-fit:cover}
+.feature{background:#fff;border:1px solid #e8eff8;border-radius:14px;padding:20px}
+.footer{background:#eaf2fb}
+@media(max-width:800px){.header{padding:0 22px;gap:12px}.nav{gap:12px;font-size:11px}.header-icons{display:none}.hero{height:570px;background-position:60% center}.hero-inner{padding-top:120px}.content{width:calc(100% - 34px)}.city-art{height:145px}}
+@media(max-width:560px){.header{height:64px;padding:0 14px}.brand{font-size:13px}.brand-mark{width:31px;height:31px}.nav{gap:10px}.nav a:nth-child(3),.nav a:nth-child(4){display:none}.nav .country-pill{padding:8px 10px}.hero{height:600px;background-position:58% center}.hero:after{background:linear-gradient(90deg,#0065c2dc,#0878d770 78%)}.hero-inner{width:calc(100% - 34px);padding-top:112px}.hero h1{font-size:48px;letter-spacing:-2.2px}.hero p{font-size:14px}.desktop-break{display:none}.search-box{max-width:100%;margin-top:24px}.search-box input{min-width:0;font-size:11px;padding:11px 8px}.search-box button{padding:12px 11px;font-size:10px}.content{margin-top:-28px;width:calc(100% - 28px)}.intro-panel{padding:18px 20px;min-height:0}.intro-panel h2{font-size:19px}.city-grid{grid-template-columns:1fr;gap:13px}.city-art{height:185px}.city-info{padding:14px 16px}.city-info p{min-height:0}.section{margin-top:40px}.promo-grid{grid-template-columns:1fr}.feature-row{grid-template-columns:1fr}}
