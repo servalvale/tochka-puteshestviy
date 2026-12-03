@@ -84,6 +84,7 @@ authModeToggle.addEventListener('click',()=>{
  form.querySelector('.account-submit').textContent=isLogin?'Войти':'Продолжить регистрацию';
  nameInput.closest('label').hidden=isLogin;
  nameInput.required=!isLogin;
+ if(isLogin) nameInput.value='';
  roleSwitch.hidden=isLogin;
  organizerFields.hidden=true;
  message.style.display='none';
@@ -156,11 +157,10 @@ form.addEventListener('submit',async event=>{
   });
   if(error) throw error;
   if(result.session){
-   showMessage(selectedRole==='organizer'
-    ? 'Аккаунт создан. Заявка организатора отправлена на проверку. После одобрения можно будет размещать туры.'
-    : 'Аккаунт создан. Добро пожаловать в Точку путешествий!');
+   window.location.replace('dashboard.html');
+   return;
   }else{
-   showMessage('Почти готово! Проверь почту и перейди по ссылке подтверждения. Для организатора после подтверждения аккаунта будет статус «На проверке».');
+   showMessage('Аккаунт создан! Остался последний шаг: подтверди электронную почту по ссылке из письма. После подтверждения ты автоматически попадёшь в личный кабинет. Для организатора заявка будет отправлена на проверку.');
   }
   form.reset();
  }catch(error){
