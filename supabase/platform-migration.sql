@@ -403,3 +403,8 @@ for each row execute function public.guard_booking_changes();
 -- Убираем широкие права UPDATE: разрешены только поля, нужные для смены статуса и причин.
 revoke update on public.bookings from authenticated;
 grant update (status, cancel_reason, rejection_reason) on public.bookings to authenticated;
+
+-- Дополнительные SQL-права для действий в панели администратора.
+grant update on public.reviews to authenticated;
+grant select, insert, update on public.complaints to authenticated;
+grant select, insert, update, delete on public.promo_codes to authenticated;
