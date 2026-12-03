@@ -293,3 +293,113 @@ create index if not exists tours_organizer_idx on public.tours(organizer_id, cre
 create index if not exists bookings_organizer_status_idx on public.bookings(organizer_id, status, created_at desc);
 create index if not exists reviews_organizer_idx on public.reviews(organizer_id, created_at desc);
 create index if not exists complaints_status_created_idx on public.complaints(status, created_at desc);
+
+
+-- 9. Права администратора на проверку профилей организаторов.
+drop policy if exists "Admins manage organizer profiles" on public.profiles;
+create policy "Admins manage organizer profiles" on public.profiles
+for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+grant select on public.profiles to authenticated;
+grant update (organizer_status) on public.profiles to authenticated;
+
+-- 10. Проверяем каждое изменение бронирования на стороне базы данных.
+-- Турист может только отменить собственную заявку и обязан указать причину.
+-- Организатор может подтвердить/отклонить новую заявку, завершить или отменить подтверждённую.
+create or replace function public.guard_booking_changes()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  tour_owner uuid;
+  tour_state text;
+begin
+  if tg_op = 'INSERT' then
+    if auth.uid() is null or new.user_id <> auth.uid() then
+      raise exception 'Можно создавать только собственное бронирование';
+    end if;
+    if new.status <> 'new' then
+      raise exception 'Новое бронирование должно иметь статус new';
+    end if;
+    if new.tour_id is not null then
+      select organizer_id, status into tour_owner, tour_state
+      from public.tours where id = new.tour_id;
+      if tour_owner is null or tour_state <> 'approved' then
+        raise exception 'Этот тур сейчас недоступен для бронирования';
+      end if;
+      new.organizer_id := tour_owner;
+    end if;
+    return new;
+  end if;
+
+  if public.is_site_admin() then
+    return new;
+  end if;
+
+  if auth.uid() = old.user_id then
+    if new.user_id is distinct from old.user_id
+      or new.organizer_id is distinct from old.organizer_id
+      or new.tour_id is distinct from old.tour_id
+      or new.tour_title is distinct from old.tour_title
+      or new.city is distinct from old.city
+      or new.travel_date is distinct from old.travel_date
+      or new.guests is distinct from old.guests
+      or new.contact_name is distinct from old.contact_name
+      or new.contact_phone is distinct from old.contact_phone
+      or new.promo_code is distinct from old.promo_code
+      or new.discount_amount is distinct from old.discount_amount
+      or new.rejection_reason is distinct from old.rejection_reason then
+      raise exception 'Нельзя менять данные бронирования';
+    end if;
+    if old.status not in ('new','confirmed')
+      or new.status <> 'cancelled_by_tourist'
+      or length(trim(coalesce(new.cancel_reason,''))) < 3 then
+      raise exception 'Для отмены укажи причину';
+    end if;
+    return new;
+  end if;
+
+  if auth.uid() = old.organizer_id then
+    if new.user_id is distinct from old.user_id
+      or new.organizer_id is distinct from old.organizer_id
+      or new.tour_id is distinct from old.tour_id
+      or new.tour_title is distinct from old.tour_title
+      or new.city is distinct from old.city
+      or new.travel_date is distinct from old.travel_date
+      or new.guests is distinct from old.guests
+      or new.contact_name is distinct from old.contact_name
+      or new.contact_phone is distinct from old.contact_phone
+      or new.promo_code is distinct from old.promo_code
+      or new.discount_amount is distinct from old.discount_amount then
+      raise exception 'Нельзя менять данные туриста и заказа';
+    end if;
+    if old.status = 'new' and new.status = 'rejected'
+      and length(trim(coalesce(new.rejection_reason,''))) < 3 then
+      raise exception 'При отклонении заявки укажи причину';
+    end if;
+    if old.status = 'confirmed' and new.status = 'cancelled_by_organizer'
+      and length(trim(coalesce(new.cancel_reason,''))) < 3 then
+      raise exception 'При отмене подтверждённого тура укажи причину';
+    end if;
+    if not (
+      (old.status = 'new' and new.status in ('confirmed','rejected'))
+      or (old.status = 'confirmed' and new.status in ('completed','cancelled_by_organizer'))
+    ) then
+      raise exception 'Недопустимое изменение статуса бронирования';
+    end if;
+    return new;
+  end if;
+
+  raise exception 'Нет прав на изменение этого бронирования';
+end;
+$$;
+
+drop trigger if exists bookings_guard_changes on public.bookings;
+create trigger bookings_guard_changes
+before insert or update on public.bookings
+for each row execute function public.guard_booking_changes();
+
+-- Убираем широкие права UPDATE: разрешены только поля, нужные для смены статуса и причин.
+revoke update on public.bookings from authenticated;
+grant update (status, cancel_reason, rejection_reason) on public.bookings to authenticated;
